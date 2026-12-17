@@ -1,0 +1,23 @@
+  - uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
+
+  - name: Cai dat PyInstaller
+    run: pip install pyinstaller
+
+  - name: Dong goi CaroMaster.exe
+    run: pyinstaller --onefile --noconsole --name CaroMaster --clean caro.py
+
+  - name: (Tuy chon) Tao bo cai Setup.exe bang Inno Setup
+    shell: pwsh
+    run: |
+      choco install innosetup -y
+      iscc CaroMaster.iss
+
+  - name: Tai san pham
+    uses: actions/upload-artifact@v4
+    with:
+      name: CaroMaster-Windows
+      path: |
+        dist/CaroMaster.exe
+        Installer/*.exe
